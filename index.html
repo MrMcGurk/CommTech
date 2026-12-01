@@ -498,7 +498,37 @@ const TRI_RAW = [
 ["iso","The downside of a high ISO is…","Grain or noise",["A blurry background","Light trails","Less colour"],"That's why you keep ISO as low as you can."],
 ["iso","Which ISO gives the cleanest image?","100",["800","3200","25600"],"The lower the ISO, the less noise."],
 ["iso","You should keep ISO as low as possible for the clearest images.","True",["False"],"Only raise it when there isn't enough light."],
-["iso","Indoors with no flash, your photo is too dark. What can ISO do?","Raise it to brighten the photo",["Lower it to brighten the photo","Nothing: ISO doesn't change brightness","Blur the background"],"Raising ISO helps in low light, with a little more grain."]
+["iso","Indoors with no flash, your photo is too dark. What can ISO do?","Raise it to brighten the photo",["Lower it to brighten the photo","Nothing: ISO doesn't change brightness","Blur the background"],"Raising ISO helps in low light, with a little more grain."],
+
+// Composition techniques 5–10 (reflections, candid, framing, fill the frame, texture, symmetry)
+["techniques","To make a reflection in a puddle fill more of the frame, you should…","Get low, close to the surface",["Stand on a chair","Use a slower shutter","Zoom all the way out"],"The closer your lens is to the water, the bigger the reflection."],
+["techniques","A candid photo shows…","Real, unposed moments of people",["A carefully posed portrait","A scene with no people","A photo taken from above"],"Wait for the moment, not the pose."],
+["techniques","To get good candid shots, you should…","Blend in and let people forget the camera",["Ask everyone to smile","Count down from three","Use a flash in their faces"],"Be patient, and anticipate the moment before it happens."],
+["techniques","Candid means you don't need consent to share the photo.","False",["True"],"Candid does not mean without consent. Ask before you share any photo of a person."],
+["techniques","In photography, framing means…","Something in the scene forms a frame around the subject",["Putting the print in a picture frame","Cropping the photo when editing","Tilting the camera"],"Look through doorways, windows, arches, branches or gaps between people."],
+["techniques","Which of these works best as a natural frame?","A doorway or an arch",["An empty sky","A blank wall","A flat field"],"Keep the frame in front and the subject behind it."],
+["techniques","Fill the frame means…","The subject takes up most or all of the frame",["Leave lots of empty space around the subject","Put the subject in a corner","Show the whole scene from far away"],"Walk in or zoom in until the subject touches the edges."],
+["techniques","Before pressing the shutter on a fill-the-frame shot, check…","All four edges for distractions",["The date stamp","That the flash is on","That the ISO is as high as possible"],"Crop in camera: cut out anything that doesn't need to be there."],
+["techniques","To bring out texture, light the surface from…","The side",["Straight on with a flash","Directly behind the camera","Nowhere: texture needs darkness"],"Low sun or a lamp from the side shows every bump and ridge."],
+["techniques","For a texture shot, why keep ISO low?","To keep the fine detail clean",["To blur the background","To freeze motion","To make the photo brighter"],"High ISO adds noise, and noise hides fine detail."],
+["techniques","For a symmetrical shot, where do you put the line of symmetry?","In the middle of the frame",["On a rule-of-thirds line","In a corner","Just off the edge"],"Centre it and keep the camera level: turn on the grid."],
+["techniques","What makes a symmetrical photo more interesting?","A small break or difference",["Making both sides perfectly identical","Tilting the camera","Adding empty space"],"Spot the break: a small difference holds our attention."],
+
+// Freeze it or blur it, and taking control of the camera
+["control","Tv mode on the camera means…","Shutter priority: you pick the shutter speed",["You pick the aperture","Fully automatic","You pick only the ISO"],"In Tv mode you choose the shutter speed and the camera sets the aperture."],
+["control","What's the slowest shutter speed that's usually safe handheld?","1/60",["1/4","1/2","2 seconds"],"Slower than that, your own shake blurs everything. Use a tripod or brace on a wall."],
+["control","Which shutter speed suits people walking?","1/250",["2 seconds","1/4","30 seconds"],"Use 1/1000 or faster for sports, splashes and jumps."],
+["control","Light trails and light painting need a shutter speed of about…","2 seconds or longer",["1/1000","1/250","1/60"],"The light has to move through the frame while the shutter is open."],
+["control","The handheld rule: don't go slower than about…","1 over your focal length",["1 over your ISO","Your f-number in seconds","Half a second"],"At 55 mm that's about 1/100 or faster on our cameras."],
+["control","When should you raise the ISO?","When you can't slow the shutter or open the aperture any more",["On a bright sunny day","When you want a blurry background","When you want light trails"],"Raising ISO brightens the photo, but it costs you noise."],
+["control","In a light-trail photo, why are there lines of light but no cars?","The cars moved through the frame while the shutter was open",["The cars were edited out","The flash was too bright","The ISO was too low"],"Only the head and tail lights left a mark. Things that stayed still, like the road, stay sharp."],
+["control","Same waterfall at 1/6 s and at 2.5 s. At 2.5 s the water looks…","Silky and smooth",["Frozen into droplets","Exactly the same","Full of grain"],"The longer the shutter is open, the more moving water blurs."],
+["control","In a long-exposure waterfall, why do the rocks stay sharp?","They don't move, and the camera is on a tripod",["They were added in editing","The ISO was very high","A flash froze them"],"Only moving things blur. Still things stay sharp."],
+["control","Panning means…","Following a moving subject with the camera during the shot",["Zooming in during the shot","Shooting from directly above","Using a flash"],"The subject stays fairly sharp and the background streaks."],
+["control","In a dark room with the shutter open, what can freeze a speeding object?","A very short flash",["A high ISO","A slow shutter","A small aperture"],"The flash lasts a tiny fraction of a second, so it does the freezing."],
+["control","Your splash photo at 1/2000 is too dark. How do you fix it without slowing the shutter?","Raise the ISO",["Switch to 1/15","Close the aperture to f/22","Lower the ISO"],"That's the exposure triangle in action: brightness from ISO, at the cost of a little noise."],
+["control","When light painting, why write backwards?","So it reads the right way to the camera",["It looks more artistic","The camera flips the colours","It slows the shutter"],"You're facing the camera, so your writing is mirrored from its point of view."],
+["control","A fan photographed at 1/15 will look…","Blurred into a disc",["Frozen still","Invisible","Sharper than at 1/1000"],"1/15 is slow, so the spinning blades smear. 1/1000 would freeze them."]
 ];
 
 // Composition and Exposure: 20 exposure-triangle + 10 composition questions, mixed into two 15-question rounds.
@@ -568,8 +598,8 @@ const SETS = {
     decks:[["mix","Mixed Mayhem (all decks)"],["basics","Logo Basics"],["lcol","Colour Theory"],["illy","Illustrator Tools"],["ltype","Type & Hierarchy"],["proc","Design Process"]] },
   tribasic: { name:"Composition and Exposure", tag:"Photography · Composition and Exposure", Q:toQ(TRI_EASY_RAW),
     decks:[["r1","Round 1 (15 questions)"],["r2","Round 2 (15 questions)"],["mix","All 30"]], counts:[[15,"15"],[30,"30"]] },
-  triangle: { name:"Photography Triangle Advanced", tag:"Photography · Exposure Triangle", Q:toQ(TRI_RAW),
-    decks:[["mix","Mixed (all decks)"],["photos","Name That Shot (photos)"],["triangle","The Triangle"],["aperture","Aperture & Depth of Field"],["shutter","Shutter Speed"],["iso","ISO"]] },
+  triangle: { name:"Advanced Photography", tag:"Photography · Advanced", Q:toQ(TRI_RAW),
+    decks:[["mix","Mixed (all decks)"],["photos","Name That Shot (photos)"],["triangle","The Triangle"],["aperture","Aperture & Depth of Field"],["shutter","Shutter Speed"],["iso","ISO"],["techniques","Composition Techniques"],["control","Freeze It or Blur It"]] },
   photo: { name:"Consent & Privacy", tag:"Photography · Green, Yellow, Red", Q:toQ(PHOTO_RAW), flags:true,
     decks:[["mix","All 12 scenario cards"]],
     counts:[[12,"All 12"],[8,"8"],[6,"6"]], times:[[20,"20"],[30,"30"],[45,"45"],[60,"60"]], time:30,
