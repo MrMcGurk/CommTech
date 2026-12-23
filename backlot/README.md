@@ -19,6 +19,16 @@ When this folder is on the published branch, it opens at `https://<user>.github.
 
 Imports Final Draft (`.fdx`), Fountain and plain text. Exports PDF, Final Draft, Fountain and a full project backup.
 
+## Installing it as an app
+
+Open Backlot from the website once while online, then:
+
+- **Chrome or Edge (Windows, Mac, Chromebook):** choose **Install Backlot** on the project list.
+- **iPad or iPhone:** open the Share menu and choose **Add to Home Screen**.
+- **Safari on a Mac:** choose **File > Add to Dock**.
+
+It gets its own icon and window, and opens without internet. Live collaboration still needs a connection. When online it picks up new versions from the website by itself.
+
 ## Where work is kept
 
 Projects are saved in the browser on the device you are using. Clearing browser data erases them, so use **File > Download project backup** for anything important. Sharing a project live also keeps a copy in the online database.
@@ -64,6 +74,7 @@ Plain scripts loaded in order by `index.html`:
 - `js/sync.js`: live sync and the Firebase connection
 - `js/editor.js`: the writing surface
 - `js/figures.js`: storyboard characters, one skeleton per body and one set of joint angles per pose
+- `sw.js` and `js/install.js`: offline copy and installing. A new app file must also be listed in `sw.js`
 - `js/pad.js`: the drawing pad and its Select tool
 - `js/view-*.js`: one file per area
 

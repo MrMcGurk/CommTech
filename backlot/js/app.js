@@ -4,7 +4,7 @@
   const { html, ui, DB, Project, FirebaseTransport } = BL;
   const { useState, useEffect, useRef } = BL.hooks;
   const { Icon, IconBtn, Field, Menu, Empty, toast, ago } = ui;
-  const app = (BL.app = { project: null });
+  const app = (BL.app = { project: null }), inst = BL.install;
 
   const VIEWS = [['script', 'Script'], ['scenes', 'Cards'], ['breakdown', 'Breakdown'], ['boards', 'Boards'], ['locations', 'Locations'], ['people', 'People'], ['schedule', 'Schedule'], ['reports', 'Reports']];
   const goTo = (h) => { if (location.hash !== h) location.hash = h; };
@@ -132,7 +132,8 @@
             <${Menu} cls="ib" icon="more" right title=${'Actions for ' + x.title} items=${[{ label: 'Rename', go: () => rename(x) }, { label: 'Duplicate', go: () => dup(x) }, { label: 'Download backup', go: () => back(x) }, '-', { label: 'Delete', danger: 1, go: () => del(x) }]} /></li>`)}</ul>`
           : list ? html`<${Empty} title="Nothing here yet"><p>Start a blank script, bring one in from another program, or open the example to see how a finished project fits together.</p></${Empty}>` : null}</section>
         <section class="start"><button class="btn go big" onClick=${create}><${Icon} n="plus" />New project</button><button class="btn big" onClick=${() => importInto()}>Import a script</button><p class="hint">Final Draft (.fdx), Fountain, plain text, or a Backlot backup. Celtx and Fade In can both export these.</p><button class="btn big" onClick=${() => make(BL.sampleState())}>Open the example</button>
-          <form class="join" onSubmit=${join}><label class="fl"><span>Join a live project</span><input class="fi" placeholder="Code or link" value=${code} onInput=${(e) => setCode(e.target.value)} autocomplete="off" /></label><button class="btn" disabled=${clean.length < 12}>Join</button></form></section></div></div>`;
+          <form class="join" onSubmit=${join}><label class="fl"><span>Join a live project</span><input class="fi" placeholder="Code or link" value=${code} onInput=${(e) => setCode(e.target.value)} autocomplete="off" /></label><button class="btn" disabled=${clean.length < 12}>Join</button></form>
+          ${inst.ready && inst.prompt ? html`<button class="btn big" onClick=${inst.go}>Install Backlot</button><p class="hint">Opens in its own window and works without internet. Your projects here come with it.</p>` : inst.ready && inst.how ? html`<p class="hint">${inst.how}</p>` : null}</section></div></div>`;
   }
 
   // ---------- routing ----------
