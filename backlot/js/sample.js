@@ -111,6 +111,7 @@ FADE OUT.
 `;
 
   // Rough storyboard drawings, made of plain shapes so the example carries no image files.
+  // Characters go on top as objects, so they can be moved with the Select tool like any others.
   function sketch(draw) {
     const c = document.createElement('canvas');
     c.width = 960; c.height = 540;
@@ -121,9 +122,8 @@ FADE OUT.
     const rect = (x, y, w, h, col) => { if (col) { g.fillStyle = col; g.fillRect(x, y, w, h); } g.strokeRect(x, y, w, h); };
     const line = (...p) => { g.beginPath(); g.moveTo(p[0], p[1]); for (let i = 2; i < p.length; i += 2) g.lineTo(p[i], p[i + 1]); g.stroke(); };
     const circ = (x, y, r, col) => { g.beginPath(); g.arc(x, y, r, 0, 7); if (col) { g.fillStyle = col; g.fill(); } g.stroke(); };
-    const person = (x, y, k, col) => { g.beginPath(); g.moveTo(x - 70 * k, y + 210 * k); g.quadraticCurveTo(x - 70 * k, y + 70 * k, x, y + 65 * k); g.quadraticCurveTo(x + 70 * k, y + 70 * k, x + 70 * k, y + 210 * k); g.closePath(); g.fillStyle = col; g.fill(); g.stroke(); circ(x, y, 48 * k, '#f1f1ee'); };
-    draw({ g, rect, line, circ, person, fill });
-    return c.toDataURL('image/jpeg', 0.8);
+    draw({ g, rect, line, circ, fill });
+    return c;
   }
 
   BL.sampleState = function () {
@@ -148,15 +148,16 @@ FADE OUT.
     el('props', 'Unplugged phone', 0, 2); el('props', 'Taped-up microphone', 0, 2, 5); el('props', 'Framed front page (1998)', 2); el('props', 'Bike helmet', 1); el('props', 'Blanket', 4);
     el('set', 'Egg-carton foam', 0, 2, 5); el('set', 'ON AIR bulb', 0, 2, 5); el('wardrobe', 'Headphones', 0, 2); el('vehicles', "Leo's hatchback", 3, 4); el('sound', 'Phone ring', 0); el('music', 'Scratchy 1998 song', 4); el('sfx', 'Frost on windshield', 3, 4);
 
-    const shot = (i, o, f, draw) => { const id = uid(); s.shots[id] = Object.assign({ sc: sc[i].id, o }, f); if (draw) s.frames[id] = { img: sketch(draw) }; };
+    const shot = (i, o, f, draw, objs = []) => { const id = uid(); s.shots[id] = Object.assign({ sc: sc[i].id, o }, f); if (draw) s.frames[id] = BL.makeFrame(sketch(draw), objs); };
+    const fig = (b, p, x, y, k, f = 1) => ({ t: 'fig', b, p, x, y, s: k, f });
     const O = BL.keysBetween(null, null, 5);
-    shot(0, O[0], { size: 'WS', angle: 'Eye level', move: 'Static', lens: '24mm', dur: 5, desc: 'The whole booth. Red bulb is the only light.' }, ({ rect, line, circ, person }) => { rect(60, 40, 840, 460, '#dfe3e2'); line(60, 40, 250, 130); line(900, 40, 710, 130); rect(250, 130, 460, 240, '#c9cfce'); circ(480, 90, 22, '#e4572e'); person(480, 250, 0.75, '#8fa0a5'); rect(180, 390, 600, 110, '#aab3b3'); line(560, 390, 560, 330, 525, 305); });
-    shot(0, O[1], { size: 'MCU', angle: 'Eye level', move: 'Push in', lens: '50mm', dur: 6, desc: 'Maya signs off. Slow push as she reaches for the switch.' }, ({ rect, line, circ, person }) => { rect(0, 0, 960, 540, '#cfd6d5'); person(520, 230, 1.6, '#8fa0a5'); circ(300, 330, 38, '#5c676a'); line(300, 368, 250, 540); circ(790, 90, 26, '#e4572e'); });
+    shot(0, O[0], { size: 'WS', angle: 'Eye level', move: 'Static', lens: '24mm', dur: 5, desc: 'The whole booth. Red bulb is the only light.' }, ({ rect, line, circ }) => { rect(60, 40, 840, 460, '#dfe3e2'); line(60, 40, 250, 130); line(900, 40, 710, 130); rect(250, 130, 460, 240, '#c9cfce'); circ(480, 90, 22, '#e4572e'); }, [fig('woman', 'sit', 560, 612, 3.5), { t: 'rect', x: 730, y: 545, w: 250, h: 130, lw: 6, k: 2 }, { t: 'line', x: 745, y: 432, w: -40, h: -80, lw: 6 }, { t: 'line', x: 765, y: 476, w: 0, h: 8, lw: 14 }]);
+    shot(0, O[1], { size: 'MCU', angle: 'Eye level', move: 'Push in', lens: '50mm', dur: 6, desc: 'Maya signs off. Slow push as she reaches for the switch.' }, ({ rect, line, circ }) => { rect(0, 0, 960, 540, '#cfd6d5'); circ(790, 330, 38, '#5c676a'); line(790, 368, 840, 540); circ(840, 90, 26, '#e4572e'); }, [fig('woman', 'talk', 560, 1330, 13.4)]);
     shot(0, O[2], { size: 'INSERT', angle: 'High', move: 'Tilt down', lens: '85mm', dur: 3, desc: 'The ringing phone. Tilt down the cord to its loose end.' }, ({ rect, line, circ }) => { rect(0, 300, 960, 240, '#c9cfce'); rect(330, 160, 300, 150, '#5c676a'); circ(480, 235, 44, '#dfe3e2'); line(630, 290, 720, 330, 690, 400, 790, 440, 760, 505); });
-    shot(1, O[0], { size: 'WS', angle: 'Low', move: 'Tracking', lens: '18mm', dur: 5, desc: 'Leo jogs toward us. Red glow at the far door.' }, ({ rect, line, person, g }) => { rect(0, 0, 960, 540, '#b9c2c2'); line(0, 0, 380, 200); line(960, 0, 580, 200); line(0, 540, 380, 330); line(960, 540, 580, 330); rect(380, 200, 200, 130, '#828f92'); g.fillStyle = '#e4572e'; g.fillRect(430, 318, 100, 12); person(330, 250, 1.1, '#6f8790'); });
+    shot(1, O[0], { size: 'WS', angle: 'Low', move: 'Tracking', lens: '18mm', dur: 5, desc: 'Leo jogs toward us. Red glow at the far door.' }, ({ rect, line, g }) => { rect(0, 0, 960, 540, '#b9c2c2'); line(0, 0, 380, 200); line(960, 0, 580, 200); line(0, 540, 380, 330); line(960, 540, 580, 330); rect(380, 200, 200, 130, '#828f92'); g.fillStyle = '#e4572e'; g.fillRect(430, 318, 100, 12); }, [fig('man', 'run', 560, 620, 4.4)]);
     shot(1, O[1], { size: 'INSERT', angle: 'Eye level', move: 'Static', lens: '50mm', dur: 2, desc: 'Breaker panel. Every switch is off.' }, ({ rect }) => { rect(270, 40, 420, 460, '#c9cfce'); for (let i = 0; i < 6; i++) { rect(320, 80 + i * 68, 130, 40, '#5c676a'); rect(510, 80 + i * 68, 130, 40, '#5c676a'); } });
     shot(2, O[0], { size: 'OTS', angle: 'Eye level', move: 'Rack focus', lens: '50mm', dur: 5, desc: 'Over Maya to the framed front page. Rack from her to the date.' });
-    shot(2, O[1], { size: 'MS', angle: 'Eye level', move: 'Static', lens: '35mm', dur: 4, desc: 'Two-shot in the doorway. They talk over each other, then look up.' });
+    shot(2, O[1], { size: 'MS', angle: 'Eye level', move: 'Static', lens: '35mm', dur: 4, desc: 'Two-shot in the doorway. They talk over each other, then look up.' }, ({ rect, line }) => { rect(0, 0, 960, 540, '#dfe3e2'); rect(250, 30, 460, 510, '#c9cfce'); line(290, 540, 290, 70, 670, 70, 670, 540); }, [fig('woman', 'talk', 400, 800, 7), fig('man', 'point', 830, 800, 7, -1)]);
     shot(3, O[0], { size: 'EWS', angle: 'High', move: 'Static', lens: '18mm', dur: 6, desc: 'One car in an empty lot. Exhaust in the cold air.' }, ({ rect, line, circ }) => { rect(0, 0, 960, 200, '#e9dfe2'); rect(0, 200, 960, 340, '#d5dbda'); for (let i = 0; i < 7; i++) line(90 + i * 130, 260, 40 + i * 145, 400); rect(430, 290, 130, 44, '#6f8790'); circ(455, 338, 12, '#23292b'); circ(535, 338, 12, '#23292b'); line(760, 330, 760, 90, 700, 90); });
 
     // Two shoot days, starting next Saturday.

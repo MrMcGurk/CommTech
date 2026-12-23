@@ -11,7 +11,7 @@ When this folder is on the published branch, it opens at `https://<user>.github.
 | **Script** | Standard screenplay layout in 12 pt Courier, real page breaks, (MORE) and (CONT'D), dual dialogue, scene numbers and locking, revision colors, title page, name and location suggestions, find and replace |
 | **Cards** | One card per scene; dragging a card moves the scene in the script |
 | **Breakdown** | Select words to tag props, wardrobe, sound and 14 other categories |
-| **Boards** | Shot list, drawing pad, photo frames, timed playback, printing |
+| **Boards** | Shot list, drawing pad with a character library (man, woman, boy, girl in 24 poses, as outlines or silhouettes), a Select tool to move, resize, turn and flip anything in the frame, photo frames, timed playback, printing |
 | **Locations** | Match places in the script to real ones, with status, contacts, parking, photos and unavailable dates |
 | **People** | Characters, actors, crew and the dates they cannot work |
 | **Schedule** | Stripboard, automatic schedule, calendar, call sheets, day out of days, clash warnings |
@@ -63,6 +63,8 @@ Plain scripts loaded in order by `index.html`:
 - `js/pdf.js`: PDF writer
 - `js/sync.js`: live sync and the Firebase connection
 - `js/editor.js`: the writing surface
+- `js/figures.js`: storyboard characters, one skeleton per body and one set of joint angles per pose
+- `js/pad.js`: the drawing pad and its Select tool
 - `js/view-*.js`: one file per area
 
 Run the engine tests with `node --test backlot/tests/*.test.cjs` from the repository root.
